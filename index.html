@@ -1,0 +1,372 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Thywill Olude</title>
+<meta name="description" content="Thywill Olude is a designer and design researcher pursuing an MFA in Design at The Ohio State University, exploring co-design.">
+<meta property="og:title" content="Thywill Olude">
+<meta property="og:description" content="Designer and design researcher. MFA in Design at The Ohio State University.">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400..700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#FDFDFC;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;text-rendering:optimizeLegibility}
+::selection{background:#EDEDED;color:#111111}
+a{color:inherit;text-decoration:none}a:hover{color:inherit}
+a:focus-visible{outline:2px solid rgba(0,122,255,.5);border-radius:2px}
+[hidden]{display:none !important}
+.ln{position:relative;transition:.2s}
+.ln::before{content:"";position:absolute;left:0;right:0;bottom:-1px;height:1px;border-radius:2px;background:#D9D9D9;transition:inherit}
+.ln:hover::before{background:#666666}
+.ph{background-image:repeating-linear-gradient(135deg,rgba(0,0,0,.04) 0 1px,transparent 1px 10px)}
+.sk{display:inline-flex;align-items:center;justify-content:center;vertical-align:-3px;width:28px;height:28px;margin:-6px -6px -6px -4px;padding:0;border:0;background:none;color:#737373;cursor:pointer;border-radius:6px;transition:color .2s}
+.sk:hover{color:#111111}.sk:focus-visible{outline:2px solid rgba(0,122,255,.5)}
+.pbtn{font:inherit;letter-spacing:inherit;color:#111111;background:none;border:0;padding:12px 4px;cursor:pointer}.pbtn:disabled{color:#BDBDBD;cursor:default}
+.tab{transition:color .2s}.tab:hover{color:#111111}
+@media (max-width:520px){.sec-label{position:static !important;padding:0 0 8px !important;border-bottom:1px solid #F2F2F2}.row{padding-left:0 !important}}
+.dbtn{font:inherit;letter-spacing:inherit;color:#737373;background:none;border:0;padding:0;min-height:44px;cursor:pointer;transition:color .2s}.dbtn:hover{color:#111111}
+.stamp{color:#111111}
+.spin{animation:spin 14s linear infinite}@keyframes spin{to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){.spin{animation:none}}
+@media (hover:none){.badge,.inkpill{display:none !important}}
+.toast{animation:toastIn .4s ease-out both}@keyframes toastIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@media (max-width:1099px),(hover:none){.toast{display:none !important}}
+.swatch{display:flex;align-items:center;justify-content:center;width:28px;height:44px;padding:0;border:0;background:none;cursor:pointer}.swatch:focus-visible{outline:2px solid rgba(0,122,255,.5);border-radius:6px}
+.list a{transition:opacity .2s}.list:hover a{opacity:.3}.list a:hover{opacity:1}
+.sep{padding:0 6px;color:#C4C4C4}
+</style>
+</head>
+<body>
+<div id="root" style="position: relative; font-family: Inter, system-ui, sans-serif; color: #111111; background: #FDFDFC; min-height: 100vh; font-size: 14px; line-height: 20px; font-weight: 460; letter-spacing: -0.09px; padding: 80px 16px 0; box-sizing: border-box">
+<canvas id="ink" aria-hidden="true" style="position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 0"></canvas>
+
+<div id="badge" class="badge" aria-hidden="true" style="position: fixed; left: 0; top: 0; z-index: 30; width: 108px; height: 108px; margin: -54px 0 0 -54px; border-radius: 50%; background: rgba(240,240,237,.72); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); border: 1px solid rgba(0,0,0,.05); pointer-events: none; opacity: 0; transform: translate(-300px, -300px); transition: opacity .2s ease, transform .14s ease-out">
+<svg class="spin" viewBox="0 0 108 108" width="108" height="108" style="position: absolute; inset: 0"><defs><path id="badge-ring" d="M54,54 m-39,0 a39,39 0 1,1 78,0 a39,39 0 1,1 -78,0"></path></defs><text font-family="Inter, sans-serif" font-size="10.5" font-weight="460" fill="#111111"><textPath href="#badge-ring" textLength="244" lengthAdjust="spacing">doodle here · doodle here · doodle here · </textPath></text></svg>
+<svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="#111111" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" style="position: absolute; left: 44px; top: 44px"><path d="M13.5 3.5l3 3L7 16H4v-3z"></path><path d="M11.5 5.5l3 3"></path></svg>
+</div>
+
+<div id="pad" role="dialog" aria-modal="true" aria-label="Sketchpad" hidden style="position: fixed; inset: 0; z-index: 50; background: rgba(253,253,252,.97); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; padding: 24px 16px; box-sizing: border-box">
+<button class="pbtn" type="button" id="pad-close" aria-label="Close sketchpad" style="position: absolute; top: 12px; right: 12px; width: 44px; height: 44px; display: flex; align-items: center; justify-content: center; padding: 0"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" aria-hidden="true"><path d="M3.5 3.5l9 9M12.5 3.5l-9 9"></path></svg></button>
+<img id="pad-img" alt="" style="height: min(70vh, 640px); max-width: 100%; object-fit: contain; border: 1px solid #EDEDED; border-radius: 6px; background: #F2F2F0">
+<div style="width: min(100%, 420px); display: flex; align-items: center; justify-content: space-between; gap: 16px">
+<button class="pbtn" type="button" id="pad-prev">← Prev</button>
+<span id="pad-label" style="color: #737373"></span>
+<button class="pbtn" type="button" id="pad-next">Next →</button>
+</div>
+</div>
+
+<div id="toast" class="toast" role="status" hidden style="position: fixed; right: 20px; bottom: 20px; z-index: 32; max-width: 300px; display: flex; align-items: flex-start; gap: 10px; padding: 12px 8px 12px 14px; background: #FFFFFF; border: 1px solid #EDEDED; border-radius: 10px; box-shadow: 0 8px 24px rgba(0,0,0,.06); font-size: 13px; line-height: 18px; letter-spacing: -0.04px">
+<svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="#737373" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex-shrink: 0; margin-top: 1px"><path d="M13.5 3.5l3 3L7 16H4v-3z"></path><path d="M11.5 5.5l3 3"></path></svg>
+<span style="flex: 1">Doodle anywhere on this page. It stays here for the next visitor.</span>
+<button class="dbtn" type="button" id="toast-close" aria-label="Dismiss" style="min-height: 24px; width: 24px; margin: -3px 0 0; display: flex; align-items: center; justify-content: center"><svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" aria-hidden="true"><path d="M2.5 2.5l7 7M9.5 2.5l-7 7"></path></svg></button>
+</div>
+
+<main id="main" style="position: relative; z-index: 1; text-shadow: 0 0 2px #FDFDFC, 0 0 4px #FDFDFC, 0 0 8px #FDFDFC; max-width: 550px; margin: 0 auto; display: flex; flex-direction: column">
+<article id="about">
+<header style="padding-bottom: 8px; display: flex; align-items: flex-start; justify-content: space-between; gap: 16px">
+<div style="display: flex; flex-direction: column; gap: 4px">
+<h1 style="margin: 0; font-size: 14px; font-weight: 500; line-height: 20px">Thywill Olude</h1>
+<nav id="nav" aria-label="Main" style="display: flex; flex-wrap: wrap; color: #737373"></nav>
+</div>
+</header>
+<p style="margin: 0; padding-top: 16px">I grew up in Nigeria and now live in Columbus, Ohio, where I’m pursuing an MFA in Design at <a class="ln" href="https://www.osu.edu" target="_blank" rel="noopener noreferrer">The Ohio State University</a>.</p>
+<p style="margin: 0; padding-top: 16px">As part of my research, I explore co-design, an approach that allows me to design with people rather than for them.</p>
+<p style="margin: 0; padding-top: 16px">My creative journey began as an artist and has since expanded into design and technology. Previously, I worked as a design engineer at <span data-co="teknowledge">TeKnowledge</span>, a founding designer at <a class="ln" href="/create-ensemble">Create Ensemble</a>, and a designer at <span data-co="lalaa">Lalaa Consulting</span>.</p>
+<p style="margin: 0; padding-top: 16px"><span>When I’m not working, I’m usually making</span> <span style="white-space: nowrap">art<span id="sk-wrap" style="position: relative; display: inline-block"><button class="sk" type="button" id="sk" aria-label="Open my sketchpad"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="2" width="9.5" height="12" rx="1.5"></rect><path d="M2.5 5h3M2.5 8h3M2.5 11h3"></path><path d="M7 9.6c.9-1.8 1.8-2.2 2.6-1.4.8.8 1.4-.3 1.6-1.6"></path></svg></button><span id="peek" hidden style="position: absolute; left: 50%; bottom: calc(100% + 10px); transform: translateX(-50%); width: 132px; display: flex; flex-direction: column; gap: 6px; padding: 6px; box-sizing: border-box; background: #FFFFFF; border: 1px solid #EDEDED; border-radius: 8px; box-shadow: 0 8px 24px rgba(0,0,0,.08); pointer-events: none; z-index: 5"><img id="peek-img" alt="" style="display: block; width: 100%; aspect-ratio: 3 / 4; object-fit: cover; border-radius: 4px; background: #F2F2F0"><span id="peek-label" style="font-size: 12px; line-height: 16px; color: #737373; white-space: nowrap"></span></span></span></span><span>, building little tools, or listening to <a class="ln" href="https://open.spotify.com/artist/4cPMN7Bzz4cSb3KilevhaB" target="_blank" rel="noopener noreferrer">Theophilus Sunday</a>.</span></p>
+</article>
+
+<section id="work" style="position: relative; padding-top: 48px">
+<h2 class="sec-label" style="position: absolute; left: 0; top: 48px; margin: 0; padding: 11.76px 0; font-size: 14px; font-weight: 460; line-height: 20px; color: #737373; pointer-events: none">Projects</h2>
+<div class="list" style="display: flex; flex-direction: column">
+<a class="row" href="/co-designing-for-independent-living" style="display: flex; gap: 16px; align-items: center; padding: 11.76px 0 11.76px 108px; border-bottom: 1px solid #F2F2F2"><span style="flex: 1; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">Co-designing for Independent Living</span><span style="white-space: nowrap; color: #737373">Design Research</span></a>
+<a class="row" href="/reimagining-the-oval" style="display: flex; gap: 16px; align-items: center; padding: 11.76px 0 11.76px 108px; border-bottom: 1px solid #F2F2F2"><span style="flex: 1; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">Reimagining the Oval</span><span style="white-space: nowrap; color: #737373">Design Research</span></a>
+<a class="row" href="/semantic-gap" style="display: flex; gap: 16px; align-items: center; padding: 11.76px 0 11.76px 108px; border-bottom: 1px solid #F2F2F2"><span style="flex: 1; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">Semantic Gap: Co-Annotation of Public Spaces</span><span style="white-space: nowrap; color: #737373">Design Research</span></a>
+<a class="row" href="/create-ensemble" style="display: flex; gap: 16px; align-items: center; padding: 11.76px 0 11.76px 108px; border-bottom: 1px solid #F2F2F2"><span style="flex: 1; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">Create Ensemble</span><span style="white-space: nowrap; color: #737373">Design</span></a>
+<a class="row" href="/hayste" style="display: flex; gap: 16px; align-items: center; padding: 11.76px 0 11.76px 108px; border-bottom: 1px solid #F2F2F2"><span style="flex: 1; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">Hayste</span><span style="white-space: nowrap; color: #737373">Design</span></a>
+</div>
+</section>
+
+<footer id="contact" style="padding: 64px 0 80px; display: flex; flex-direction: column; gap: 40px">
+<div id="elsewhere" style="display: flex; flex-wrap: wrap; gap: 8px 16px">
+<h2 style="flex: 0 0 92px; margin: 0; font-size: 14px; font-weight: 460; line-height: 20px; color: #737373">Elsewhere</h2>
+</div>
+<p id="clock" style="margin: 0; font-size: 13px; letter-spacing: -0.04px; color: #737373">Columbus, Ohio</p>
+</footer>
+</main>
+
+<div id="pill" class="inkpill" hidden style="position: absolute; left: 0; top: 0; transform: translateX(-50%); z-index: 31; display: flex; align-items: center; gap: 16px; padding: 0 18px; background: #FFFFFF; border: 1px solid #EDEDED; border-radius: 999px; box-shadow: 0 8px 24px rgba(0,0,0,.06); font-size: 13px; letter-spacing: -0.04px; white-space: nowrap">
+<div id="swatches" role="radiogroup" aria-label="Ink colour" style="display: flex; gap: 2px"></div>
+<button class="dbtn" type="button" id="b-clear">Clear</button>
+<button class="dbtn stamp" type="button" id="b-leave">Leave it here</button>
+<button class="dbtn" type="button" id="b-delete">Delete</button>
+<button class="dbtn stamp" type="button" id="b-done">Done</button>
+<span id="b-thanks" style="min-height: 44px; display: flex; align-items: center; color: #737373">Left here. Click it to edit while you’re still on the page.</span>
+</div>
+</div>
+
+<script>
+/* ---------------------------------------------------------------
+   Your details. Fill these in; anything left empty is hidden.
+   --------------------------------------------------------------- */
+const SITE = {
+  // Top navigation. Items with an empty href are hidden.
+  nav: [
+    { label: 'About', href: '#about' },
+    { label: 'Work', href: '#work' },
+    { label: 'Lab', href: '' },
+    { label: 'Articles', href: '' }
+  ],
+  // Footer links. Use full URLs; for email use 'mailto:you@example.com'; for a resume PDF put it in /public and use '/resume.pdf'.
+  elsewhere: [
+    { label: 'LinkedIn', href: '' },
+    { label: 'X', href: '' },
+    { label: 'Instagram', href: '' },
+    { label: 'Email', href: '' },
+    { label: 'Resume', href: '' }
+  ],
+  // Company links in the bio. Empty = shown as plain text.
+  companies: { teknowledge: '', lalaa: '' },
+  // Sketchpad pages, oldest first: { src: '/images/sketchpad/01.jpg', date: 'Dec 2026' }. Empty = the sketchpad icon is hidden.
+  sketchpad: []
+};
+
+(() => {
+  const $ = (id) => document.getElementById(id);
+  const ext = (href) => /^https?:/.test(href);
+  const link = (label, href) => {
+    const a = document.createElement('a'); a.className = 'ln'; a.href = href; a.textContent = label;
+    if (ext(href)) { a.target = '_blank'; a.rel = 'noopener noreferrer'; }
+    return a;
+  };
+
+  // Navigation
+  const nav = $('nav');
+  SITE.nav.filter((n) => n.href).forEach((n, i) => {
+    if (i) { const s = document.createElement('span'); s.className = 'sep'; s.setAttribute('aria-hidden', 'true'); s.textContent = '/'; nav.appendChild(s); }
+    const a = document.createElement('a'); a.className = 'tab'; a.href = n.href; a.textContent = n.label; nav.appendChild(a);
+  });
+  // Footer links
+  const els = SITE.elsewhere.filter((l) => l.href);
+  if (els.length) els.forEach((l) => $('elsewhere').appendChild(link(l.label, l.href))); else $('elsewhere').hidden = true;
+  // Company links
+  document.querySelectorAll('[data-co]').forEach((el) => { const href = SITE.companies[el.dataset.co]; if (href) el.replaceWith(link(el.textContent, href)); });
+  // Local time
+  const clock = () => { try { $('clock').textContent = new Date().toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit', timeZone: 'America/New_York' }).replace(' AM', 'am').replace(' PM', 'pm') + ' in Columbus, Ohio'; } catch (e) {} };
+  clock(); setInterval(clock, 30000);
+
+  // Sketchpad
+  const pages = SITE.sketchpad;
+  let idx = pages.length - 1;
+  if (!pages.length) $('sk').hidden = true;
+  else {
+    $('peek-img').src = pages[pages.length - 1].src;
+    $('peek-label').textContent = 'Sketchpad · page ' + pages.length;
+  }
+  const showPage = () => {
+    const p = pages[idx];
+    $('pad-img').src = p.src; $('pad-img').alt = 'Sketchpad page ' + (idx + 1);
+    $('pad-label').textContent = 'Page ' + (idx + 1) + ' of ' + pages.length + (p.date ? ' · ' + p.date : '');
+    $('pad-prev').disabled = idx === 0; $('pad-next').disabled = idx === pages.length - 1;
+  };
+  const peek = (on) => { if (pages.length) $('peek').hidden = !on; };
+  ['mouseenter', 'focus'].forEach((ev) => $('sk').addEventListener(ev, () => peek(true)));
+  ['mouseleave', 'blur'].forEach((ev) => $('sk').addEventListener(ev, () => peek(false)));
+  $('sk').addEventListener('click', () => { idx = pages.length - 1; showPage(); peek(false); $('pad').hidden = false; padOpen = true; $('pad-close').focus(); });
+  $('pad-close').addEventListener('click', () => { $('pad').hidden = true; padOpen = false; $('sk').focus(); });
+  $('pad-prev').addEventListener('click', () => { idx = Math.max(0, idx - 1); showPage(); });
+  $('pad-next').addEventListener('click', () => { idx = Math.min(pages.length - 1, idx + 1); showPage(); });
+  $('pad').addEventListener('keydown', (e) => { if (e.key === 'Escape') $('pad-close').click(); });
+  let padOpen = false;
+
+  /* ---------------- Doodles ----------------
+     Visitors can doodle anywhere on the page. "Leave it here" keeps a doodle where it was drawn
+     (x relative to the text column's left edge, y from the top of the page). Doodles left during
+     this visit stay selectable (recolour / delete) until the visitor leaves.
+     For now doodles are kept in each visitor's browser; swap load()/persist() for a shared store later. */
+  const root = $('root'), cv = $('ink'), main = $('main'), badge = $('badge'), pill = $('pill');
+  const inks = [{ name: 'Black', hex: '#111111' }, { name: 'Pink', hex: '#FF00AA' }, { name: 'Blue', hex: '#3E63DD' }, { name: 'Orange', hex: '#F76B15' }];
+  const storeKey = 'thywill-doodles';
+  let saved = [], strokes = [], trail = [], cur = null, down = false, zone = false, last = null, lastP = null, dirty = true, overCol = false, hoverId = null;
+  const st = { hasInk: false, stamped: false, drawing: false, color: '#111111', sel: null, toast: false };
+  let toastDone = false, stampTimer = null;
+
+  const load = () => {
+    try {
+      const raw = localStorage.getItem(storeKey);
+      if (raw) saved = JSON.parse(raw).map((d) => ({ id: d.id, mine: false, strokes: d.strokes.map((s) => Object.assign(s.pts.map(([x, y]) => ({ x, y })), { color: s.color })) }));
+    } catch (e) { saved = []; }
+    dirty = true;
+  };
+  const persist = () => {
+    const r = (v) => Math.round(v * 10) / 10;
+    try { localStorage.setItem(storeKey, JSON.stringify(saved.map((d) => ({ id: d.id, strokes: d.strokes.map((s) => ({ color: s.color, pts: s.map((q) => [r(q.x), r(q.y)]) })) })))); } catch (e) {}
+  };
+
+  const col = () => {
+    const r = cv.getBoundingClientRect(), m = main.getBoundingClientRect();
+    return { left: m.left - r.left, right: m.right - r.left, w: r.width };
+  };
+  const pt = (e) => { const r = cv.getBoundingClientRect(), c = col(); return { x: e.clientX - r.left - c.left, y: e.clientY - r.top, px: e.clientX - r.left }; };
+  const inMargin = (p) => { const c = col(); return p.px > 4 && p.px < c.w - 4; };
+  const overText = (p) => { const c = col(); return p.px > c.left - 24 && p.px < c.right + 24; };
+  const box = (list, pad) => {
+    let x0 = Infinity, y0 = Infinity, x1 = -Infinity, y1 = -Infinity;
+    for (const s of list) for (const q of s) { x0 = Math.min(x0, q.x); y0 = Math.min(y0, q.y); x1 = Math.max(x1, q.x); y1 = Math.max(y1, q.y); }
+    return { x0: x0 - pad, y0: y0 - pad, x1: x1 + pad, y1: y1 + pad };
+  };
+  const nearInk = (p) => { if (!p || !strokes.length) return false; const b = box(strokes, 40); return p.x > b.x0 && p.x < b.x1 && p.y > b.y0 && p.y < b.y1; };
+  const hitMine = (p) => {
+    for (let i = saved.length - 1; i >= 0; i--) {
+      const d = saved[i]; if (!d.mine) continue;
+      const b = box(d.strokes, 10);
+      if (p.x >= b.x0 && p.x <= b.x1 && p.y >= b.y0 && p.y <= b.y1) return d;
+    }
+    return null;
+  };
+  const selected = () => (st.sel ? saved.find((d) => d.id === st.sel) : null);
+  const pillUnder = (b) => { const c = col(); return { left: Math.round(Math.min(Math.max(c.left + (b.x0 + b.x1) / 2, 170), c.w - 170)), top: Math.round(b.y1 + 10) }; };
+  const movePill = (p) => { pill.style.left = p.left + 'px'; pill.style.top = p.top + 'px'; };
+
+  // Pill and swatches
+  const curColour = () => { const d = selected(); return d && d.strokes[0] ? d.strokes[0].color : st.color; };
+  const sw = $('swatches');
+  inks.forEach((k) => {
+    const b = document.createElement('button'); b.type = 'button'; b.className = 'swatch'; b.setAttribute('role', 'radio'); b.setAttribute('aria-label', k.name); b.dataset.hex = k.hex;
+    b.innerHTML = '<span style="display:block;width:14px;height:14px;border-radius:50%;background:' + k.hex + '"></span>';
+    b.addEventListener('click', () => {
+      const d = selected();
+      if (d) { d.strokes.forEach((s) => { s.color = k.hex; }); dirty = true; persist(); }
+      st.color = k.hex; render();
+    });
+    sw.appendChild(b);
+  });
+  const render = () => {
+    const selMode = !!st.sel && !st.hasInk, drawMode = st.hasInk, thanks = st.stamped && !st.sel;
+    pill.hidden = !((drawMode && !st.drawing) || thanks || selMode);
+    sw.hidden = !(drawMode || selMode);
+    $('b-clear').hidden = !drawMode; $('b-leave').hidden = !drawMode;
+    $('b-delete').hidden = !selMode; $('b-done').hidden = !selMode;
+    $('b-thanks').hidden = !(thanks && !drawMode && !selMode);
+    const c = curColour();
+    sw.querySelectorAll('.swatch').forEach((b) => {
+      const on = b.dataset.hex === c; b.setAttribute('aria-checked', on ? 'true' : 'false');
+      b.firstChild.style.boxShadow = on ? '0 0 0 2px #FFFFFF, 0 0 0 3.5px ' + b.dataset.hex : 'none';
+    });
+    $('toast').hidden = !st.toast;
+  };
+  $('b-clear').addEventListener('click', () => { strokes = []; dirty = true; st.hasInk = false; st.drawing = false; render(); });
+  $('b-leave').addEventListener('click', () => {
+    if (!strokes.length) return;
+    const d = { id: Date.now().toString(36) + Math.random().toString(36).slice(2, 6), mine: true, strokes };
+    saved = saved.concat([d]); strokes = []; dirty = true; persist();
+    Object.assign(st, { hasInk: false, stamped: true, drawing: false }); movePill(pillUnder(box(d.strokes, 10))); render();
+    clearTimeout(stampTimer); stampTimer = setTimeout(() => { st.stamped = false; render(); }, 3500);
+  });
+  $('b-delete').addEventListener('click', () => { saved = saved.filter((d) => d.id !== st.sel); dirty = true; persist(); st.sel = null; render(); });
+  $('b-done').addEventListener('click', () => { st.sel = null; dirty = true; render(); });
+  $('toast-close').addEventListener('click', () => { toastDone = true; st.toast = false; render(); });
+
+  // Badge and cursor
+  const place = () => {
+    const aside = down || nearInk(lastP);
+    const show = zone && !aside;
+    badge.style.opacity = show ? '1' : '0';
+    if (last) badge.style.transform = 'translate(' + last.x + 'px,' + last.y + 'px) scale(' + (overCol ? 0.12 : 1) + ')';
+    root.style.cursor = !zone ? '' : (aside ? 'crosshair' : 'none');
+  };
+  const setZone = (on) => { zone = on; place(); };
+  const onUi = (e) => e.target && e.target.closest && e.target.closest('.inkpill, .toast, button, a, [role="dialog"]');
+
+  root.addEventListener('pointermove', (e) => {
+    if (e.pointerType === 'touch' || padOpen) { setZone(false); return; }
+    const p = pt(e);
+    overCol = overText(p); lastP = p; last = { x: e.clientX, y: e.clientY };
+    if (down) {
+      if (!cur) { cur = [p]; cur.color = st.color; strokes.push(cur); } else cur.push(p);
+      dirty = true; zone = true; place(); return;
+    }
+    const ui = onUi(e);
+    const mine = !ui && !st.hasInk ? hitMine(p) : null;
+    const hid = mine ? mine.id : null;
+    if (hid !== hoverId) { hoverId = hid; dirty = true; }
+    if (mine) { setZone(false); root.style.cursor = 'pointer'; return; }
+    setZone(!ui && inMargin(p));
+    if (!ui) { trail.push({ x: p.x, y: p.y, t: performance.now() }); dirty = true; }
+  });
+  root.addEventListener('pointerdown', (e) => {
+    if (e.button !== 0 || e.pointerType === 'touch' || padOpen || onUi(e)) return;
+    const p = pt(e);
+    if (!inMargin(p)) return;
+    if (!st.hasInk) { const d = hitMine(p); if (d) { e.preventDefault(); hoverId = null; dirty = true; st.sel = d.id; st.stamped = false; movePill(pillUnder(box(d.strokes, 10))); render(); return; } }
+    st.sel = null;
+    e.preventDefault();
+    try { root.setPointerCapture(e.pointerId); } catch (err) {}
+    down = true; cur = [p]; cur.color = st.color; strokes.push(cur); dirty = true; lastP = p; last = { x: e.clientX, y: e.clientY }; place();
+    toastDone = true;
+    Object.assign(st, { hasInk: true, stamped: false, drawing: true, toast: false }); render();
+  });
+  const up = (e) => {
+    const was = down && !!cur; down = false; cur = null;
+    try { if (e) root.releasePointerCapture(e.pointerId); } catch (err) {}
+    place();
+    if (was && strokes.length) { st.drawing = false; const b = box(strokes, 0); movePill(pillUnder({ x0: b.x0, x1: b.x1, y1: b.y1 + 8 })); render(); }
+  };
+  root.addEventListener('pointerup', up);
+  root.addEventListener('pointerleave', () => { down = false; cur = null; trail = []; hoverId = null; dirty = true; setZone(false); });
+
+  // Drawing loop
+  const loop = () => {
+    requestAnimationFrame(loop);
+    const dpr = window.devicePixelRatio || 1, w = cv.clientWidth, h = cv.clientHeight;
+    const W = Math.round(w * dpr), H = Math.round(h * dpr);
+    if (cv.width !== W || cv.height !== H) { cv.width = W; cv.height = H; dirty = true; }
+    if (!dirty) return;
+    dirty = false;
+    const ctx = cv.getContext('2d');
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.clearRect(0, 0, w, h);
+    ctx.lineCap = 'round'; ctx.lineJoin = 'round'; ctx.lineWidth = 1.8;
+    const c = col(), cx = c.left;
+    const all = [].concat(...saved.map((d) => d.strokes), strokes);
+    const paint = () => {
+      for (const s of all) {
+        if (!s.length) continue;
+        ctx.strokeStyle = s.color || '#111111';
+        ctx.beginPath(); ctx.moveTo(s[0].x + cx, s[0].y);
+        if (s.length === 1) ctx.lineTo(s[0].x + cx + 0.1, s[0].y);
+        for (let i = 1; i < s.length - 1; i++) ctx.quadraticCurveTo(s[i].x + cx, s[i].y, (s[i].x + s[i + 1].x) / 2 + cx, (s[i].y + s[i + 1].y) / 2);
+        if (s.length > 1) { const l = s[s.length - 1]; ctx.lineTo(l.x + cx, l.y); }
+        ctx.stroke();
+      }
+    };
+    // Full-strength ink outside the text column; very faint behind the text so it never blocks reading.
+    const r = cv.getBoundingClientRect(), m = main.getBoundingClientRect();
+    const tx = c.left - 16, ty = m.top - r.top - 16, tw = c.right - c.left + 32, th = m.height + 16;
+    ctx.save(); ctx.beginPath(); ctx.rect(0, 0, w, h); ctx.rect(tx + tw, ty, -tw, th); ctx.clip('evenodd'); paint(); ctx.restore();
+    ctx.save(); ctx.beginPath(); ctx.rect(tx, ty, tw, th); ctx.clip(); ctx.globalAlpha = 0.16; paint(); ctx.restore();
+    // Hover / selection outline for the visitor's own doodles
+    for (const id of [hoverId, st.sel]) {
+      const d = id && saved.find((x) => x.id === id); if (!d) continue;
+      const b = box(d.strokes, 10);
+      ctx.save(); ctx.setLineDash([4, 4]); ctx.lineWidth = 1; ctx.strokeStyle = id === st.sel ? '#737373' : '#C4C4C4';
+      ctx.beginPath(); if (ctx.roundRect) ctx.roundRect(b.x0 + cx, b.y0, b.x1 - b.x0, b.y1 - b.y0, 8); else ctx.rect(b.x0 + cx, b.y0, b.x1 - b.x0, b.y1 - b.y0); ctx.stroke(); ctx.restore();
+    }
+    // Hover trail: faint and temporary
+    const now = performance.now();
+    trail = trail.filter((q) => now - q.t < 900);
+    if (trail.length) dirty = true;
+    ctx.lineWidth = 1;
+    for (let i = 1; i < trail.length; i++) {
+      const a = trail[i - 1], b = trail[i];
+      if (Math.hypot(b.x - a.x, b.y - a.y) > 80) continue;
+      ctx.strokeStyle = 'rgba(17,17,17,' + (0.28 * (1 - (now - b.t) / 900)).toFixed(3) + ')';
+      ctx.beginPath(); ctx.moveTo(a.x + cx, a.y); ctx.lineTo(b.x + cx, b.y); ctx.stroke();
+    }
+  };
+  window.addEventListener('resize', () => { dirty = true; });
+  load(); render(); requestAnimationFrame(loop);
+  setTimeout(() => { if (!toastDone) { st.toast = true; render(); } }, 1500);
+})();
+</script>
+</body>
+</html>

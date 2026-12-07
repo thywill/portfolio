@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Semantic Gap: Co-Annotation of Public Spaces — Thywill Olude</title>
+<meta name="description" content="Semantic Gap — a live human–AI co-annotation tool for public spaces. Case study by Thywill Olude.">
+<meta property="og:title" content="Semantic Gap: Co-Annotation of Public Spaces — Thywill Olude">
+<meta property="og:description" content="Semantic Gap — a live human–AI co-annotation tool for public spaces. Case study by Thywill Olude.">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400..700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@400..600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+html{scroll-behavior:smooth}
+body{margin:0;background:#FDFDFC;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;text-rendering:optimizeLegibility}
+::selection{background:#EDEDED;color:#111111}
+a{color:inherit;text-decoration:none}a:hover{color:inherit}
+a:focus-visible{outline:2px solid rgba(0,122,255,.5);border-radius:2px}
+.ln{position:relative;transition:.2s}.ln::before{content:"";position:absolute;left:0;right:0;bottom:-1px;height:1px;border-radius:2px;background:#D9D9D9;transition:inherit}.ln:hover::before{background:#666666}
+.toc a{transition:color .2s}.toc a:hover{color:#111111 !important}
+.sh{padding:40px 0 8px;scroll-margin-top:24px}.sh h2{display:flex;align-items:center;gap:12px;margin:0;font-size:14px;font-weight:560;line-height:20px}.sh h2::after{content:"";flex:1;height:1px;background:#EDEDED}
+.fig{margin:32px 0 8px}.fig img{display:block;max-width:100%;height:auto}.fig figcaption{margin-top:12px;font-size:12px;line-height:18px;color:#737373;text-align:center}
+.card{background:#F4F4F3;border-radius:12px}
+.fn{font-size:11px;line-height:0;vertical-align:super;color:#737373;padding-left:1px}
+.h3{margin:0;padding-top:24px;font-size:14px;font-weight:560;line-height:20px}.num{color:#A3A3A3;font-weight:460}.note{position:absolute;left:calc(100% + 20px);top:-2px;display:flex;align-items:center;gap:10px;white-space:nowrap;font-family:Caveat,cursive;font-size:21px;color:#737373;transform:rotate(-3deg)}
+.pf{width:210px;flex:0 0 auto;border-radius:34px;background:#1C1C1E;padding:6px;box-sizing:border-box}
+.scr{position:relative;height:420px;border-radius:28px;background:#F6F6F4;overflow:hidden;font-family:Inter,sans-serif;font-size:9px;line-height:12px;color:#111111;letter-spacing:0}
+@media (max-width:1099px){.toc,.note{display:none !important}}
+</style>
+</head>
+<body>
+<div style="font-family: Inter, system-ui, sans-serif; color: #111111; background: #FDFDFC; min-height: 100vh; font-size: 14px; line-height: 20px; font-weight: 460; letter-spacing: -0.09px; padding: 80px 16px 0; box-sizing: border-box">
+
+<div aria-hidden="true" style="position: fixed; left: 0; right: 0; top: 0; height: 56px; z-index: 5; pointer-events: none; background: linear-gradient(#FDFDFC, rgba(253,253,252,0))"></div>
+
+
+<aside class="toc" aria-label="On this page" style="position: fixed; left: 80px; top: 80px; width: 180px; z-index: 6; display: flex; flex-direction: column; gap: 24px">
+<a href="/" style="color: #737373">↩ Index</a>
+<nav style="display: flex; flex-direction: column; gap: 10px; font-size: 13px; line-height: 16px">
+<a href="#top" style="color: #111111; font-weight: 500; padding-bottom: 6px">Semantic Gap</a>
+<a href="#overview" style="color: #737373">Overview</a>
+<a href="#background" style="color: #737373">Background</a>
+<a href="#exploration" style="color: #737373">Research exploration</a>
+<a href="#interaction" style="color: #737373">Interaction design</a>
+<a href="#prototyping" style="color: #737373">Prototyping &amp; development</a>
+<a href="#field" style="color: #737373">Field testing</a>
+<a href="#data" style="color: #737373">Research data &amp; analysis</a>
+<a href="#insights" style="color: #737373">Insights</a>
+<a href="#outcome" style="color: #737373">Design outcome</a>
+<a href="#reflection" style="color: #737373">Reflection</a>
+<a href="#future" style="color: #737373">Future work</a>
+</nav>
+</aside>
+
+<main id="top" style="max-width: 550px; margin: 0 auto; display: flex; flex-direction: column">
+<header style="padding-bottom: 8px; display: flex; flex-direction: column; gap: 4px">
+<h1 style="margin: 0; font-size: 14px; font-weight: 500; line-height: 20px">Semantic Gap: Co-Annotation of Public Spaces</h1>
+<span style="color: #737373">Exploring differences between human and AI interpretations of public spaces through a live co-annotation tool.</span>
+</header>
+<div style="margin-top: 16px; display: flex; flex-direction: column"><div style="display: flex; gap: 16px; padding: 11.76px 0; border-top: 1px solid #F2F2F2; border-bottom: 1px solid #F2F2F2"><span style="flex: 0 0 108px; color: #737373">Role</span><span>Design Researcher &amp; Design Engineer</span></div><div style="display: flex; gap: 16px; padding: 11.76px 0; border-bottom: 1px solid #F2F2F2"><span style="flex: 0 0 108px; color: #737373">Focus</span><span>Human–AI Interaction, Computer Vision, Public Space</span></div><div style="display: flex; gap: 16px; padding: 11.76px 0; border-bottom: 1px solid #F2F2F2"><span style="flex: 0 0 108px; color: #737373">Methods</span><span>Research through Design, Iterative Prototyping, Field Testing</span></div><div style="display: flex; gap: 16px; padding: 11.76px 0; border-bottom: 1px solid #F2F2F2"><span style="flex: 0 0 108px; color: #737373">Tools</span><span>JavaScript, Transformers.js, ONNX Runtime Web, MediaPipe, Leaflet, AI Coding Agents</span></div><div style="display: flex; gap: 16px; padding: 11.76px 0; border-bottom: 1px solid #F2F2F2"><span style="flex: 0 0 108px; color: #737373">Institution</span><span>The Ohio State University</span></div><div style="display: flex; gap: 16px; padding: 11.76px 0; border-bottom: 1px solid #F2F2F2"><span style="flex: 0 0 108px; color: #737373">Status</span><span>Ongoing Research</span></div></div>
+
+<figure class="fig"><div class="card" style="padding: 28px 20px; display: flex; justify-content: center; gap: 12px"><img src="/images/semantic-gap-see.webp" alt="Live screen: the camera view of a tree labelled tree 91 percent by YOLOv8n, with a list of detected labels" style="width: 31%"><img src="/images/semantic-gap-select.webp" alt="Select screen: the tree label expanded with Add to, Replace and Delete actions" style="width: 31%"><img src="/images/semantic-gap-annotate.webp" alt="Annotate screen: a sheet titled Add to tree with the label 5 Brothers, five trees typed in" style="width: 31%"></div><figcaption>See, select, annotate.</figcaption></figure>
+
+<div class="sh" id="overview" data-sec="overview"><h2>Overview</h2></div>
+<p style="margin: 0; padding-top: 14px">Computer vision enables machines to recognize and describe their surroundings, but these descriptions may not fully capture the meanings people associate with their environments.</p>
+<p style="margin: 0; padding-top: 14px">This project explores how people can contribute their own observations alongside machine-generated labels through a live human–AI co-annotation tool.</p>
+<p style="margin: 0; padding-top: 14px">I designed and developed a browser-based application that combines real-time computer vision, human annotation, and geospatial mapping, using the Ohio State Oval as an exploratory testing environment.</p>
+
+<div class="sh" id="background" data-sec="background"><h2><span class="num">01</span>Background</h2></div>
+<h3 class="h3">How humans and machines see public spaces</h3>
+<p style="margin: 0; padding-top: 14px">People interpret public spaces through their experiences, memories, cultural backgrounds, and knowledge of their surroundings. Computer vision systems, on the other hand, often represent these environments through predefined categories and object labels.</p>
+<p style="margin: 0; padding-top: 14px">For example, a computer vision model might identify an object as a sculpture, while someone familiar with the environment might recognize the person it represents or understand its historical significance.</p>
+<p style="margin: 0; padding-top: 14px">This difference between machine recognition and human interpretation introduces an opportunity to explore the semantic gap through interaction design. Rather than focusing exclusively on improving machine recognition, I became interested in how people could actively contribute to the way these environments are represented.</p>
+<h3 class="h3">Research question</h3>
+<p style="margin: 12px 0 0; padding: 14px 16px; background: #F4F4F3; border-radius: 10px">How can a live human–AI co-annotation tool enable people to record their observations of public urban spaces alongside machine-generated descriptions and labels?</p>
+
+<div class="sh" id="exploration" data-sec="exploration"><h2><span class="num">02</span>Research Exploration</h2></div>
+<p style="margin: 0; padding-top: 14px">The project began as a broader exploration of computer vision, public space, and different ways of representing physical environments. During the initial exploration, I considered how machine-generated observations could be collected, mapped, and compared with human interpretations.</p>
+<p style="margin: 0; padding-top: 14px">This gradually shifted the focus from what machines could recognize to how people could interact with and contribute to machine-generated representations. Three areas informed the direction of the project:</p>
+<div style="margin-top: 16px; display: flex; flex-direction: column"><div style="display: flex; gap: 16px; padding: 11.76px 0; border-top: 1px solid #F2F2F2; border-bottom: 1px solid #F2F2F2"><span style="flex: 0 0 150px; color: #737373">Computer vision</span><span>Understanding what machines recognize and how they categorize physical environments.</span></div><div style="display: flex; gap: 16px; padding: 11.76px 0; border-bottom: 1px solid #F2F2F2"><span style="flex: 0 0 150px; color: #737373">Human interpretation</span><span>Exploring how people contribute situated knowledge and observations that machine labels may not capture.</span></div><div style="display: flex; gap: 16px; padding: 11.76px 0; border-bottom: 1px solid #F2F2F2"><span style="flex: 0 0 150px; color: #737373">Spatial mapping</span><span>Connecting these different representations to the locations where they were recorded.</span></div></div>
+<p style="margin: 0; padding-top: 14px">These explorations informed the development of an interactive tool that could serve as both a design outcome and a research instrument.</p>
+
+<div class="sh" id="interaction" data-sec="interaction"><h2><span class="num">03</span>Interaction Design</h2></div>
+<h3 class="h3">Designing for human–AI co-annotation</h3>
+<p style="margin: 0; padding-top: 14px">The interface was designed to allow people to observe their surroundings through a live camera feed, view machine-generated labels, and respond to those labels in real time. Rather than treating AI-generated descriptions as final representations, the interaction allows people to actively contribute their own interpretations.</p>
+<p style="margin: 0; padding-top: 14px">The experience is structured around three steps.</p>
+<div style="margin-top: 16px; display: flex; flex-direction: column"><div style="display: flex; gap: 16px; padding: 11.76px 0; border-top: 1px solid #F2F2F2; border-bottom: 1px solid #F2F2F2"><span style="flex: 0 0 108px; color: #737373">See</span><span>View the physical environment through a live camera feed alongside AI-generated labels and confidence scores.</span></div><div style="display: flex; gap: 16px; padding: 11.76px 0; border-bottom: 1px solid #F2F2F2"><span style="flex: 0 0 108px; color: #737373">Select</span><span>Select a machine-generated label and choose how to respond to it.</span></div><div style="display: flex; gap: 16px; padding: 11.76px 0; border-bottom: 1px solid #F2F2F2"><span style="flex: 0 0 108px; color: #737373">Annotate</span><span>Contribute a personal observation, correction, or alternative description.</span></div></div>
+<h3 class="h3">Annotation actions</h3>
+<p style="margin: 0; padding-top: 14px">Three core actions were introduced to support different forms of human contribution.</p>
+<div style="margin-top: 16px; display: flex; flex-direction: column"><div style="display: flex; gap: 16px; padding: 11.76px 0; border-top: 1px solid #F2F2F2; border-bottom: 1px solid #F2F2F2"><span style="flex: 0 0 108px; color: #737373">Add</span><span>Contribute additional information that is not captured by the existing machine-generated label.</span></div><div style="display: flex; gap: 16px; padding: 11.76px 0; border-bottom: 1px solid #F2F2F2"><span style="flex: 0 0 108px; color: #737373">Replace</span><span>Provide an alternative description or correction to an existing label.</span></div><div style="display: flex; gap: 16px; padding: 11.76px 0; border-bottom: 1px solid #F2F2F2"><span style="flex: 0 0 108px; color: #737373">Delete</span><span>Indicate that an existing label should be removed from the human interpretation.</span></div></div>
+<p style="margin: 0; padding-top: 14px">An important design decision was to preserve the original machine-generated record when a person responds to it. Rather than permanently overwriting the AI output, the interface links human annotations to their corresponding machine records. This makes it possible to examine both interpretations during subsequent analysis.</p>
+
+<div class="sh" id="prototyping" data-sec="prototyping"><h2><span class="num">04</span>Prototyping &amp; Development</h2></div>
+<p style="margin: 0; padding-top: 14px">I developed a functional browser-based prototype through iterative interface design, AI-assisted software development, and testing. The application evolved through cycles of designing interactions, implementing features, testing their behavior, identifying limitations, and refining the experience.</p>
+<p style="margin: 0; padding-top: 14px">Coding agents enabled me to translate interface concepts into functional software and experiment with different technical approaches. The resulting application integrates four core capabilities.</p>
+<h3 class="h3">Live computer vision</h3>
+<p style="margin: 0; padding-top: 14px">The application uses a device’s camera to perform live image classification and object detection. Multiple computer vision models can be selected, including MobileNet, YOLOS, DETR, EfficientDet and YOLOv8n.</p>
+<p style="margin: 0; padding-top: 14px">Model selection allows the tool to support different computer vision approaches and provides opportunities for comparing their representations of the same environment.</p>
+
+<h3 class="h3">Human–AI co-annotation</h3>
+<p style="margin: 0; padding-top: 14px">Users can respond to live machine-generated labels through the Add, Replace, and Delete interactions. Human contributions are recorded alongside their corresponding AI outputs, preserving the relationship between the two.</p>
+<h3 class="h3">Geospatial mapping</h3>
+<p style="margin: 0; padding-top: 14px">The application records the walking route and the locations associated with machine-generated observations and human annotations. The map provides a spatial representation of where observations occurred and where people contributed additional interpretations.</p>
+<h3 class="h3">Data collection and export</h3>
+<p style="margin: 0; padding-top: 14px">The application generates structured CSV and JSON records for subsequent research and analysis. Recorded information includes:</p>
+<ul style="margin: 12px 0 0; padding-left: 18px; display: grid; grid-template-columns: 1fr 1fr; gap: 4px 28px"><li>Timestamps and geographic coordinates.</li><li>Computer vision model identifiers.</li><li>Machine-generated labels and confidence scores.</li><li>Human annotations and selected actions.</li><li>Links between human and machine records.</li><li>Bounding boxes and device heading, where available.</li></ul>
+
+<p style="margin: 0; padding-top: 14px">These features allow the prototype to function as a research tool beyond the immediate interaction.</p>
+
+<div class="sh" id="field" data-sec="field"><h2><span class="num">05</span>Field Testing</h2></div>
+<h3 class="h3">Testing the tool in a real-world environment</h3>
+<p style="margin: 0; padding-top: 14px">The Ohio State Oval was selected as an exploratory testing environment because of its combination of natural elements, architecture, landmarks, pathways, and everyday campus activities.</p>
+<p style="margin: 0; padding-top: 14px">On November 18, 2026, an exploratory walk was conducted using the application and the YOLOv8n–Open model. The walk provided an opportunity to examine how the interface functioned while moving through a physical environment and responding to live machine-generated labels.</p>
+<p style="margin: 0; padding-top: 14px">During testing, human annotations contributed descriptions that went beyond the original machine labels.</p>
+<div style="margin-top: 16px; display: grid; grid-template-columns: 1fr 1fr; border-top: 1px solid #F2F2F2"><span style="padding: 10px 0; color: #737373; border-bottom: 1px solid #F2F2F2">Machine label</span><span style="padding: 10px 0; color: #737373; border-bottom: 1px solid #F2F2F2">Human annotation</span><span style="padding: 10px 0; border-bottom: 1px solid #F2F2F2">Tree</span><span style="padding: 10px 0; border-bottom: 1px solid #F2F2F2; font-weight: 500">Five Brothers</span><span style="padding: 10px 0; border-bottom: 1px solid #F2F2F2">Sculpture</span><span style="padding: 10px 0; border-bottom: 1px solid #F2F2F2; font-weight: 500">William Oxley Thompson</span></div>
+<p style="margin: 0; padding-top: 14px">These examples demonstrate how human annotations can introduce place-specific knowledge that may not be represented in generic object labels.</p>
+<p style="margin: 0; padding-top: 14px">Testing in the physical environment also surfaced technical challenges associated with GPS accuracy, sensor access, and browser permissions that were not apparent during initial development.</p>
+
+<div class="sh" id="data" data-sec="data"><h2><span class="num">06</span>Research Data &amp; Analysis</h2></div>
+<h3 class="h3">Making human and machine interpretations visible</h3>
+<p style="margin: 0; padding-top: 14px">The application captures different representations of an environment within a shared dataset. The machine-generated records describe what the computer vision model recognizes, while human annotations capture additional observations, alternative interpretations, and responses to those descriptions.</p>
+<p style="margin: 0; padding-top: 14px">The map visualization allows these records to be examined in relation to the walking route and the locations where they were collected.</p>
+<figure class="fig">
+<div style="position: relative; border-radius: 12px; overflow: hidden; background: #1B1D17">
+<img src="/images/semantic-gap-oval-map.jpg" alt="Dark map of the Oval showing a walking path with green dots for AI labels and orange dots for people’s labels" style="display: block; width: 100%">
+<span style="position: absolute; left: 80%; top: 42%; transform: translate(-50%, calc(-100% - 10px)); padding: 6px 9px; border-radius: 8px; background: rgba(26,28,24,.92); border: 1px solid rgba(255,255,255,.12); color: #FFFFFF; font-size: 11px; line-height: 14px; white-space: nowrap">Five brothers · 0.54<br><span style="color: #A3A3A3">AI said tree → changed</span></span>
+<span style="position: absolute; left: 17.5%; top: 64%; transform: translate(-20%, calc(-100% - 12px)); padding: 6px 9px; border-radius: 8px; background: rgba(26,28,24,.92); border: 1px solid rgba(255,255,255,.12); color: #FFFFFF; font-size: 11px; line-height: 14px; white-space: nowrap">William Oxley Thompson<br><span style="color: #A3A3A3">AI said sculpture → changed</span></span>
+<span style="position: absolute; left: 12px; bottom: 12px; display: flex; gap: 12px; padding: 6px 10px; border-radius: 8px; background: rgba(26,28,24,.92); color: #E5E5E5; font-size: 11px; line-height: 14px"><span style="display: flex; align-items: center; gap: 5px"><span style="width: 14px; height: 2px; background: #BDBDBD"></span>Walk</span><span style="display: flex; align-items: center; gap: 5px"><span style="width: 8px; height: 8px; border-radius: 50%; background: #5BD083"></span>AI label</span><span style="display: flex; align-items: center; gap: 5px"><span style="width: 8px; height: 8px; border-radius: 50%; background: #F28C3A"></span>Person’s label</span></span>
+</div>
+<figcaption>The exploratory walk on the Oval. Green dots are machine-generated labels; orange dots are human annotations.</figcaption>
+</figure>
+<p style="margin: 0; padding-top: 14px">By preserving both sets of records, the tool creates opportunities to investigate:</p>
+<ul style="margin: 12px 0 0; padding-left: 18px; display: flex; flex-direction: column; gap: 4px"><li>What information people contribute beyond machine-generated labels.</li><li>How human descriptions differ from machine representations.</li><li>When people choose to add, replace, or delete a label.</li><li>How situated knowledge contributes to the interpretation of public spaces.</li><li>Whether different computer vision models influence annotation behavior.</li></ul>
+<p style="margin: 0; padding-top: 14px">The initial field test demonstrated the feasibility of collecting this information. Further research is needed to systematically examine annotation patterns and understand the motivations behind human contributions.</p>
+
+<div class="sh" id="insights" data-sec="insights"><h2><span class="num">07</span>Insights</h2></div>
+<h3 class="h3">Recognition and interpretation are different</h3>
+<p style="margin: 0; padding-top: 14px">A machine-generated label may correctly identify an object while overlooking its significance within a particular environment. The exploratory annotations illustrated how people can contribute additional layers of meaning through place-specific knowledge and experience.</p>
+<h3 class="h3">Human annotations are not always corrections</h3>
+<p style="margin: 0; padding-top: 14px">Replacing or adding to a machine-generated label does not necessarily mean that the original label was incorrect. A person may describe the same object at a different level of specificity, contribute historical information, or express a different perspective.</p>
+<p style="margin: 0; padding-top: 14px">This highlights the importance of preserving both interpretations rather than treating human annotation exclusively as a mechanism for correcting AI errors.</p>
+<h3 class="h3">Field testing reveals context-specific challenges</h3>
+<p style="margin: 0; padding-top: 14px">Developing and testing the application in controlled environments did not expose all the challenges associated with its real-world use. Moving through the Oval revealed limitations related to geographic accuracy, device sensors, and browser permissions.</p>
+<p style="margin: 0; padding-top: 14px">These observations reinforced the importance of designing and testing location-aware interfaces within the environments where they are intended to operate.</p>
+<h3 class="h3">Agentic AI changes the prototyping process</h3>
+<p style="margin: 0; padding-top: 14px">Using coding agents allowed me to rapidly translate design ideas into functional interactions and iterate on the application. However, the process also required design decisions to be communicated explicitly. Interactions, system behavior, and technical constraints could not simply be left implicit.</p>
+<p style="margin: 0; padding-top: 14px">The experience highlighted how AI-assisted development can expand a designer’s prototyping capabilities while still requiring design judgment, technical understanding, and real-world evaluation.</p>
+
+<div class="sh" id="outcome" data-sec="outcome"><h2><span class="num">08</span>Design Outcome</h2></div>
+<p style="margin: 0; padding-top: 14px">The project resulted in a functional human–AI co-annotation application that combines real-time computer vision, interactive annotation, geospatial visualization, and structured research data collection. The prototype supports two complementary experiences.</p>
+<div style="margin-top: 16px; display: flex; flex-direction: column"><div style="display: flex; gap: 16px; padding: 11.76px 0; border-top: 1px solid #F2F2F2; border-bottom: 1px solid #F2F2F2"><span style="flex: 0 0 150px; color: #737373">Live annotation</span><span>An interface for observing physical surroundings, viewing machine-generated labels, and contributing human interpretations.</span></div><div style="display: flex; gap: 16px; padding: 11.76px 0; border-bottom: 1px solid #F2F2F2"><span style="flex: 0 0 150px; color: #737373">Spatial visualization</span><span>A map that displays the recorded walking route and the locations associated with machine and human observations.</span></div></div>
+<p style="margin: 0; padding-top: 14px">Together, these experiences provide an experimental platform for investigating how people and machines represent public spaces.</p>
+<p style="margin: 0; padding-top: 14px">The project was presented at The Ohio State University’s Translational Data Analytics Institute (TDAI) poster session under the research area of Advanced Natural Interfaces &amp; Interaction Design.</p>
+
+<div class="sh" id="reflection" data-sec="reflection"><h2><span class="num">09</span>Reflection</h2></div>
+<p style="margin: 0; padding-top: 14px">This project expanded my understanding of how interaction design and software development can contribute to design research.</p>
+<p style="margin: 0; padding-top: 14px">Rather than developing an interface solely as a response to an established problem, I explored how building a functional tool could create new opportunities for investigating a research question.</p>
+<p style="margin: 0; padding-top: 14px">Working with computer vision and AI coding agents also allowed me to move beyond conventional design prototyping tools and engage more directly with software development.</p>
+<p style="margin: 0; padding-top: 14px">The process reinforced the importance of iteration, testing in real-world environments, and preserving the complexity of human contributions when designing human–AI systems.</p>
+
+<div class="sh" id="future" data-sec="future"><h2>Future Work</h2></div>
+<p style="margin: 0; padding-top: 14px">The project remains an ongoing exploration of human–AI interaction and the representation of public spaces. Future work will focus on:</p>
+<ul style="margin: 12px 0 0; padding-left: 18px; display: flex; flex-direction: column; gap: 4px"><li>Improving and validating the geographic positioning of detected objects.</li><li>Exploring vision-language models that generate richer descriptions of physical environments.</li><li>Comparing different machine-generated representations and their implications for co-annotation.</li><li>Investigating how people use annotations to communicate situated knowledge.</li><li>Examining whether machine-generated labels influence what people notice and how they describe their surroundings.</li></ul>
+<p style="margin: 0; padding-top: 14px">These directions will help further develop the application as a research instrument for exploring human and machine interpretations of physical environments.</p>
+
+<footer style="margin-top: 64px; padding: 16px 0 80px; border-top: 1px solid #F2F2F2; display: flex; justify-content: space-between; gap: 16px">
+<a class="ln" href="/" style="color: #737373">← Index</a>
+<a class="ln" href="/create-ensemble">Next: Create Ensemble →</a>
+</footer>
+</main>
+</div>
+<script>
+(() => {
+  const links = [...document.querySelectorAll('.toc nav a[href^="#"]')].filter((a) => a.getAttribute('href') !== '#top');
+  const ids = links.map((a) => a.getAttribute('href').slice(1));
+  const spy = () => {
+    let active = ids[0];
+    for (const id of ids) { const el = document.getElementById(id); if (el && el.getBoundingClientRect().top < 160) active = id; }
+    links.forEach((a) => { a.style.color = a.getAttribute('href') === '#' + active ? '#111111' : '#737373'; });
+  };
+  window.addEventListener('scroll', spy, { passive: true }); spy();
+})();
+</script>
+</body>
+</html>
