@@ -2,6 +2,21 @@
   "cleanUrls": true,
   "trailingSlash": false,
   "headers": [
-    { "source": "/images/(.*)", "headers": [{ "key": "Cache-Control", "value": "public, max-age=31536000, immutable" }] }
+    {
+      "source": "/images/(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=31536000, immutable"
+        }
+      ]
+    }
+  ],
+  "redirects": [
+    {
+      "source": "/create-ensemble",
+      "destination": "https://www.behance.net/gallery/141937157/Create-Ensemble",
+      "permanent": false
+    }
   ]
 }
