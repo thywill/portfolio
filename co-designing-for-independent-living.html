@@ -25,6 +25,11 @@ a:focus-visible{outline:2px solid rgba(0,122,255,.5);border-radius:2px}
 .fig{margin:32px 0 8px}.fig img{display:block;width:100%;height:auto;border-radius:12px;background:#F4F4F3}.fig figcaption{margin-top:12px;font-size:12px;line-height:18px;color:#737373;text-align:center}
 .fn{font-size:11px;line-height:0;vertical-align:super;color:#737373;padding-left:1px}
 .h3{margin:0;padding-top:28px;font-size:14px;font-weight:560;line-height:20px}.num{color:#A3A3A3;font-weight:460}.note{position:absolute;left:calc(100% + 20px);top:-2px;display:flex;align-items:center;gap:10px;white-space:nowrap;font-family:Caveat,cursive;font-size:21px;color:#737373;transform:rotate(-3deg)}
+.flow{display:grid;grid-template-columns:minmax(0,1fr) 12px minmax(0,1fr) 12px minmax(0,1fr) 12px minmax(0,1fr) 12px minmax(0,1fr);column-gap:6px}
+.flow .st{display:flex;flex-direction:column;align-items:center;text-align:center;gap:4px}.flow .sn{font-size:11px;line-height:14px;color:#A3A3A3}.flow .sv{font-size:14px;line-height:20px;font-weight:560}.flow .sa{font-size:12px;line-height:16px;color:#737373}
+.flow .ar{padding-top:18px;color:#A3A3A3;text-align:center;font-size:13px;line-height:20px}
+.flow .band{grid-row:2;margin-top:18px;padding-top:8px;border-top:1px solid #D4D4D0;text-align:center;font-size:11px;line-height:14px;color:#8A8A8A;letter-spacing:.02em}
+@media (max-width:599px){.flow{grid-template-columns:1fr;row-gap:4px}.flow .st{flex-direction:row;align-items:baseline;gap:10px;text-align:left}.flow .sn{flex:0 0 16px}.flow .sv{flex:0 0 78px}.flow .ar{padding:0 0 0 2px;text-align:left}.flow .ar::before{content:"↓"}.flow .ar{font-size:0}.flow .ar::before{font-size:13px}.flow .band{display:none}}
 @media (max-width:1099px){.toc,.note{display:none !important}}
 </style>
 </head>
@@ -39,7 +44,7 @@ a:focus-visible{outline:2px solid rgba(0,122,255,.5);border-radius:2px}
 <a href="#top" style="color: #111111; font-weight: 500; padding-bottom: 6px">Co-designing for Independent Living</a>
 <a href="#overview" style="color: #737373">Overview</a>
 <a href="#background" style="color: #737373">Background</a>
-<a href="#toolkit" style="color: #737373">Toolkit design</a>
+<a href="#toolkit" style="color: #737373">Workshop &amp; toolkit</a>
 <a href="#pilot" style="color: #737373">Pilot testing</a>
 <a href="#workshop" style="color: #737373">Co-design workshop</a>
 <a href="#analysis" style="color: #737373">Analysis</a>
@@ -47,6 +52,7 @@ a:focus-visible{outline:2px solid rgba(0,122,255,.5);border-radius:2px}
 <a href="#outcomes" style="color: #737373">Co-design outcomes</a>
 <a href="#reflection" style="color: #737373">Reflection</a>
 <a href="#future" style="color: #737373">Future opportunities</a>
+<a href="#thanks" style="color: #737373">Acknowledgments</a>
 </nav>
 </aside>
 
@@ -67,42 +73,92 @@ a:focus-visible{outline:2px solid rgba(0,122,255,.5);border-radius:2px}
 <p style="margin: 0; padding-top: 16px">The project began with a conversation with a staff member at Friendship Village, who identified mobility as a recurring challenge among older adults.</p>
 <p style="margin: 0; padding-top: 16px">Beyond walking and physical movement, mobility influences how older adults carry out everyday activities, navigate shared spaces, and maintain their independence.</p>
 <p style="margin: 0; padding-top: 16px">This led to an exploration of how co-design could help better understand mobility experiences while involving older adults in developing potential solutions.</p>
+<h3 class="h3">Research question</h3>
+<p style="margin: 12px 0 0; padding: 2px 0 2px 16px; border-left: 2px solid #111111">How might co-design help us better understand older adults’ everyday mobility experiences, challenges, and aspirations within an independent living community?</p>
 <h3 class="h3">Research objectives</h3>
 <ul style="margin: 12px 0 0; padding-left: 18px; display: flex; flex-direction: column; gap: 6px"><li>Understand how older adults experience mobility in their everyday lives.</li><li>Identify activities and environments that present challenges.</li><li>Explore what residents consider important to improve.</li><li>Engage residents in envisioning potential solutions.</li></ul>
 
-<div class="sh" id="toolkit" data-sec="toolkit"><h2><span class="num">02</span>Toolkit Design</h2></div>
-<p style="margin: 0; padding-top: 16px">I developed a set of generative tools to help participants communicate their everyday experiences through visual mapping, storytelling, and creative exploration.</p>
-<p style="margin: 0; padding-top: 16px">The materials were designed to support different forms of expression without requiring participants to have prior design experience.</p>
-<div style="margin-top: 16px; display: flex; flex-direction: column"><div style="display: flex; gap: 16px; padding: 11.76px 0; border-top: 1px solid #F2F2F2; border-bottom: 1px solid #F2F2F2"><span style="flex: 0 0 150px; color: #737373">Mapping sheets</span><span>To organize everyday activities and experiences.</span></div><div style="display: flex; gap: 16px; padding: 11.76px 0; border-bottom: 1px solid #F2F2F2"><span style="flex: 0 0 150px; color: #737373">Image and word cards</span><span>To represent familiar activities, objects, and environments.</span></div><div style="display: flex; gap: 16px; padding: 11.76px 0; border-bottom: 1px solid #F2F2F2"><span style="flex: 0 0 150px; color: #737373">Photographs</span><span>To provide recognizable visual references, including spaces within Friendship Village.</span></div><div style="display: flex; gap: 16px; padding: 11.76px 0; border-bottom: 1px solid #F2F2F2"><span style="flex: 0 0 150px; color: #737373">Colored stickers</span><span>To support prioritization.</span></div><div style="display: flex; gap: 16px; padding: 11.76px 0; border-bottom: 1px solid #F2F2F2"><span style="flex: 0 0 150px; color: #737373">Creative materials</span><span>Markers, LEGO pieces, and small objects for collaborative idea building.</span></div></div>
+<div class="sh" id="toolkit" data-sec="toolkit"><h2><span class="num">02</span>Workshop &amp; Toolkit Design</h2></div>
+<figure class="fig">
+<div style="background: #F4F4F3; border-radius: 12px; padding: 28px 20px 22px">
+<div class="flow">
+<div class="st"><span class="sn">01</span><span class="sv">Connect</span><span class="sa">Introduction &amp; warm-up</span></div>
+<span class="ar" aria-hidden="true">→</span>
+<div class="st"><span class="sn">02</span><span class="sv">Reflect</span><span class="sa">Individual mobility mapping</span></div>
+<span class="ar" aria-hidden="true">→</span>
+<div class="st"><span class="sn">03</span><span class="sv">Prioritize</span><span class="sa">Personal prioritization</span></div>
+<span class="ar" aria-hidden="true">→</span>
+<div class="st"><span class="sn">04</span><span class="sv">Imagine</span><span class="sa">Collaborative idea building</span></div>
+<span class="ar" aria-hidden="true">→</span>
+<div class="st"><span class="sn">05</span><span class="sv">Articulate</span><span class="sa">Sharing &amp; reflection</span></div>
+<span class="band" style="grid-column: 1 / 2">Together</span>
+<span class="band" style="grid-column: 3 / 6">Individual</span>
+<span class="band" style="grid-column: 7 / 10">Together</span>
+</div>
+</div>
+<figcaption>The workshop moved from individual reflection to collaborative design.</figcaption>
+</figure>
+<p style="margin: 0; padding-top: 16px">The workshop was designed to progressively engage participants in reflecting on their everyday experiences, identifying mobility challenges, communicating personal priorities, and collaboratively envisioning future possibilities.</p>
+<p style="margin: 0; padding-top: 16px">Drawing on the principles of generative design research described by Sanders and Stappers in <em>Convivial Toolbox</em>, the workshop combined verbal and visual forms of expression, particularly Say and Make activities.</p>
+<p style="margin: 0; padding-top: 16px">Rather than asking participants to immediately generate solutions, the activities were structured to build on their lived experiences and gradually transition from individual reflection to collective creativity.</p>
+<h3 class="h3">Workshop structure</h3>
+<div style="margin-top: 12px; display: flex; flex-direction: column"><div style="display: flex; gap: 16px; padding: 11.76px 0; border-top: 1px solid #F2F2F2; border-bottom: 1px solid #F2F2F2"><span style="flex: 0 0 170px; color: #737373">Introduction &amp; warm-up</span><span>Create a comfortable environment for participants to become familiar with one another and the workshop activities.</span></div><div style="display: flex; gap: 16px; padding: 11.76px 0; border-bottom: 1px solid #F2F2F2"><span style="flex: 0 0 170px; color: #737373">Individual mobility mapping</span><span>Encourage participants to reflect on their everyday routines and visually communicate activities they experience as easy, neutral, or difficult.</span></div><div style="display: flex; gap: 16px; padding: 11.76px 0; border-bottom: 1px solid #F2F2F2"><span style="flex: 0 0 170px; color: #737373">Personal prioritization</span><span>Provide an opportunity for participants to identify the mobility concerns that matter most to them.</span></div><div style="display: flex; gap: 16px; padding: 11.76px 0; border-bottom: 1px solid #F2F2F2"><span style="flex: 0 0 170px; color: #737373">Collaborative idea building</span><span>Bring participants together to discuss their experiences and envision potential solutions.</span></div><div style="display: flex; gap: 16px; padding: 11.76px 0; border-bottom: 1px solid #F2F2F2"><span style="flex: 0 0 170px; color: #737373">Sharing &amp; reflection</span><span>Allow participants to articulate their ideas, explain their design decisions, and reflect on the experience.</span></div></div>
+<h3 class="h3">Generative toolkit</h3>
+<p style="margin: 0; padding-top: 16px">The toolkit was designed to provide multiple ways for participants to express their experiences and ideas without requiring prior design experience.</p>
+<p style="margin: 0; padding-top: 16px">The intention was to balance structure and creative freedom, providing enough guidance for participants to get started while allowing their experiences and ideas to shape the outcomes.</p>
 <figure class="fig"><img src="/images/codesign-toolkit.jpg" alt="Tables set with mapping sheets, photo cards and boxes of materials"><figcaption>The workshop toolkit.</figcaption></figure>
+<p style="margin: 0; padding-top: 20px; font-weight: 560">Mobility mapping sheets</p>
+<p style="margin: 0; padding-top: 8px">The mapping sheets featured a hand-drawn visual style intended to create an informal and approachable starting point for participation.</p>
+<p style="margin: 0; padding-top: 16px">Rather than presenting a polished or rigid template, the design was intended to invite participants to contribute, modify, and make the materials their own. The structure provided enough guidance to help participants get started while leaving room for personal interpretation.</p>
+<p style="margin: 0; padding-top: 20px; font-weight: 560">Image, icon &amp; word cards</p>
+<p style="margin: 0; padding-top: 8px">A collection of visual and textual prompts representing everyday activities, objects, and environments.</p>
+<p style="margin: 0; padding-top: 16px">These materials served as memory triggers, supported storytelling, and reduced the need for participants to generate visual representations from scratch. The combination of images, icons, and words provided different entry points for participants to express their experiences.</p>
+<p style="margin: 0; padding-top: 20px; font-weight: 560">Context-specific photographs</p>
+<p style="margin: 0; padding-top: 8px">Photographs of familiar environments, including spaces within Friendship Village, were incorporated to ground conversations in participants’ lived experiences. These provided recognizable references that participants could connect to their everyday mobility experiences.</p>
+<p style="margin: 0; padding-top: 20px; font-weight: 560">Creative materials</p>
+<p style="margin: 0; padding-top: 8px">Markers, LEGO pieces, and small objects were provided to support collaborative idea generation and enable participants to communicate potential solutions through different forms of expression.</p>
 
 <div class="sh" id="pilot" data-sec="pilot"><h2><span class="num">03</span>Pilot Testing</h2></div>
 <p style="margin: 0; padding-top: 16px">Before conducting the workshop, I tested the activities with two participants to evaluate the materials, instructions, and workshop structure.</p>
 <p style="margin: 0; padding-top: 16px">One challenge emerged during the transition from individual mapping to collaborative design: participants struggled to agree on a shared mobility concern.</p>
+<h3 class="h3">Introducing personal prioritization</h3>
 <p style="margin: 0; padding-top: 16px">To address this, I introduced red stickers that allowed each participant to identify their highest-priority concern before moving into group discussions.</p>
-<p style="margin: 0; padding-top: 16px">The pilot helped refine the workshop structure and improve the transition between activities.</p>
+<p style="margin: 0; padding-top: 16px">This provided a simple visual mechanism for communicating personal priorities and created a starting point for collaborative conversations.</p>
+<p style="margin: 0; padding-top: 16px">The pilot helped refine the workshop structure and demonstrated the importance of testing not only the materials but also the transitions between activities.</p>
 <figure class="fig"><img src="/images/codesign-pilot-blurred.jpg" alt="Two pilot participants working with mapping materials at a table" style="aspect-ratio: 3 / 2; object-fit: cover"><figcaption>Pilot testing the activities.</figcaption></figure>
 
 <div class="sh" id="workshop" data-sec="workshop"><h2><span class="num">04</span>Co-design Workshop</h2></div>
 <p style="margin: 0; padding-top: 16px">The 90-minute workshop involved seven independent living residents at Friendship Village. The activities progressed from individual reflection to prioritization and collaborative design.</p>
-<h3 class="h3">Individual Mobility Mapping</h3>
+<h3 class="h3">Individual mobility mapping</h3>
 <p style="margin: 0; padding-top: 16px">Participants used photographs, icons, and word cards to map their everyday mobility experiences, categorizing activities as easy, neutral, or difficult.</p>
 <p style="margin: 0; padding-top: 16px">The materials also served as conversation prompts, encouraging participants to share experiences and discuss challenges within their daily routines.</p>
+<p style="margin: 0; padding-top: 16px">Participants were able to communicate their experiences through the selection, arrangement, and discussion of the materials.</p>
 <figure class="fig" style="margin-top: 24px"><div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px"><a href="/images/mobility-map-1.jpg" target="_blank" rel="noopener" style="display: block"><img src="/images/mobility-map-1.jpg" alt="Mobility map 1, sorted into easy, neutral and difficult, with a red sticker on Bending" style="display: block; width: 100%; height: auto; border-radius: 8px"></a><a href="/images/mobility-map-2.jpg" target="_blank" rel="noopener" style="display: block"><img src="/images/mobility-map-2.jpg" alt="Mobility map 2, sorted into easy, neutral and difficult, with a red sticker on Taking stairs" style="display: block; width: 100%; height: auto; border-radius: 8px"></a><a href="/images/mobility-map-3.jpg" target="_blank" rel="noopener" style="display: block"><img src="/images/mobility-map-3.jpg" alt="Mobility map 3, sorted into easy, neutral and difficult, with a red sticker on Getting dressed" style="display: block; width: 100%; height: auto; border-radius: 8px"></a><a href="/images/mobility-map-4.jpg" target="_blank" rel="noopener" style="display: block"><img src="/images/mobility-map-4.jpg" alt="Mobility map 4, sorted into easy, neutral and difficult, with a red sticker on Taking stairs" style="display: block; width: 100%; height: auto; border-radius: 8px"></a><a href="/images/mobility-map-5.jpg" target="_blank" rel="noopener" style="display: block"><img src="/images/mobility-map-5.jpg" alt="Mobility map 5, sorted into easy, neutral and difficult, with a red sticker on a photo of a hallway" style="display: block; width: 100%; height: auto; border-radius: 8px"></a><a href="/images/mobility-map-6.jpg" target="_blank" rel="noopener" style="display: block"><img src="/images/mobility-map-6.jpg" alt="Mobility map 6, sorted into easy, neutral and difficult, with a red sticker on a photo of stairs" style="display: block; width: 100%; height: auto; border-radius: 8px"></a><a href="/images/mobility-map-7.jpg" target="_blank" rel="noopener" style="display: block"><img src="/images/mobility-map-7.jpg" alt="Mobility map 7, sorted into easy, neutral and difficult, with a red sticker on Ramp" style="display: block; width: 100%; height: auto; border-radius: 8px"></a><div style="display: flex; flex-direction: column; justify-content: center; gap: 6px; padding: 16px; border-radius: 8px; background: #F4F4F3; font-size: 13px; line-height: 18px; color: #4A4A4A"><span style="display: flex; align-items: center; gap: 8px"><span style="width: 12px; height: 12px; border-radius: 50%; background: #E5484D"></span>Highest priority</span><span>Rows: easy, neutral, difficult</span><span style="color: #737373">Select a map to see it full size.</span></div></div><figcaption>The seven individual mobility maps.</figcaption></figure>
-<h3 class="h3">Personal Prioritization</h3>
-<p style="margin: 0; padding-top: 16px">Participants used a red sticker to identify the mobility concern they most wanted to address.</p>
+<h3 class="h3">Personal prioritization</h3>
+<p style="margin: 0; padding-top: 16px">After completing their individual maps, participants used a red sticker to identify the mobility concern they most wanted to address.</p>
 <p style="margin: 0; padding-top: 16px">This allowed them to distinguish between activities they experienced as difficult and those they personally considered important to improve.</p>
-<h3 class="h3">Collaborative Design</h3>
+<h3 class="h3">Collaborative design</h3>
 <p style="margin: 0; padding-top: 16px">Participants discussed mobility challenges and developed ideas for improving their everyday experiences.</p>
-<p style="margin: 0; padding-top: 16px">Using the creative materials provided, they explored potential solutions based on their own needs and preferences.</p>
-<p style="margin: 0; padding-top: 16px">My role was to facilitate discussions, encourage participation, and support participants in expressing and developing their ideas.</p>
+<p style="margin: 0; padding-top: 16px">Using the creative materials provided, they explored potential solutions based on their own needs, preferences, and aspirations.</p>
+<p style="margin: 0; padding-top: 16px">My role was to facilitate discussions, encourage participation, and support participants in expressing and developing their ideas rather than directing them toward predetermined solutions.</p>
 <figure class="fig"><div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px"><img src="/images/codesign-mapping-blurred.jpg" alt="Residents seated at tables working on their mobility maps"><img src="/images/codesign-group-session-blurred.jpg" alt="Residents seated around tables during the group co-design session"></div><figcaption>Individual mapping (left) and collaborative design (right).</figcaption></figure>
+<h3 class="h3">Sharing &amp; reflection</h3>
+<p style="margin: 0; padding-top: 16px">Participants shared their proposed solutions and discussed the experiences and concerns that informed their ideas.</p>
+<p style="margin: 0; padding-top: 16px">This provided an opportunity to understand not only what they had created but also the reasoning behind their design proposals.</p>
 
 <div class="sh" id="analysis" data-sec="analysis"><h2><span class="num">05</span>Analysis</h2></div>
 <p style="margin: 0; padding-top: 16px">Following the workshop, I analyzed the individual mobility maps, priority selections, collaborative design concepts, and workshop notes.</p>
-<p style="margin: 0; padding-top: 16px">The analysis focused on three areas:</p>
-<div style="margin-top: 16px; display: flex; flex-direction: column"><div style="display: flex; gap: 16px; padding: 11.76px 0; border-top: 1px solid #F2F2F2; border-bottom: 1px solid #F2F2F2"><span style="flex: 0 0 150px; color: #737373">Mobility challenges</span><span>Identifying recurring difficulties across participants’ individual maps.</span></div><div style="display: flex; gap: 16px; padding: 11.76px 0; border-bottom: 1px solid #F2F2F2"><span style="flex: 0 0 150px; color: #737373">Personal priorities</span><span>Examining which challenges participants considered most important and comparing them with frequently reported difficulties.</span></div><div style="display: flex; gap: 16px; padding: 11.76px 0; border-bottom: 1px solid #F2F2F2"><span style="flex: 0 0 150px; color: #737373">Design preferences</span><span>Exploring the needs, aspirations, and preferences expressed through participant-generated concepts.</span></div></div>
-<p style="margin: 0; padding-top: 16px">Comparing the outputs of the three activities helped identify relationships and differences between participants’ experiences, priorities, and proposed solutions.</p>
+<p style="margin: 0; padding-top: 16px">The analysis focused on understanding relationships between participants’ everyday experiences, personal priorities, and proposed solutions.</p>
+<h3 class="h3">Mobility challenges</h3>
+<p style="margin: 0; padding-top: 16px">I examined the individual mobility maps to identify recurring difficulties and patterns across participants’ everyday activities.</p>
+<p style="margin: 0; padding-top: 16px">Activities were compared across the easy, neutral, and difficult categories to understand similarities and differences in participants’ experiences.</p>
+<h3 class="h3">Personal priorities</h3>
+<p style="margin: 0; padding-top: 16px">I examined the mobility concerns participants identified using the red stickers and compared them with their reported difficulties.</p>
+<p style="margin: 0; padding-top: 16px">This helped explore whether commonly reported challenges aligned with what participants personally considered important to address.</p>
+<h3 class="h3">Design preferences</h3>
+<p style="margin: 0; padding-top: 16px">I reviewed the participant-generated concepts to identify the needs, aspirations, and preferences expressed through their proposed solutions.</p>
+<p style="margin: 0; padding-top: 16px">Particular attention was given to the types of changes participants envisioned and how these related to their mobility experiences.</p>
+<p style="margin: 0; padding-top: 16px">Comparing the outputs of the three activities helped identify patterns and differences between what participants experienced, what they prioritized, and what they envisioned as potential solutions.</p>
 
 <div class="sh" id="insights" data-sec="insights"><h2><span class="num">06</span>Insights</h2></div>
 <h3 class="h3">Reported difficulties do not always reflect personal priorities</h3>
@@ -123,12 +179,13 @@ a:focus-visible{outline:2px solid rgba(0,122,255,.5);border-radius:2px}
 <p style="margin: 0; padding-top: 16px">Instead, five participants prioritized features of their physical environment: stairs (3 participants), a ramp (1) and a hallway (1).</p>
 <figure class="fig"><div style="background: #F4F4F3; border-radius: 12px; padding: 24px; display: flex; flex-direction: column; gap: 12px"><div style="display: flex; align-items: center; gap: 12px"><span style="flex: 0 0 150px">Stairs</span><span style="display: flex; gap: 6px"><span style="width: 12px; height: 12px; border-radius: 50%; background: #E5484D"></span><span style="width: 12px; height: 12px; border-radius: 50%; background: #E5484D"></span><span style="width: 12px; height: 12px; border-radius: 50%; background: #E5484D"></span></span></div><div style="display: flex; align-items: center; gap: 12px"><span style="flex: 0 0 150px">Ramp</span><span style="display: flex; gap: 6px"><span style="width: 12px; height: 12px; border-radius: 50%; background: #E5484D"></span></span></div><div style="display: flex; align-items: center; gap: 12px"><span style="flex: 0 0 150px">Hallway</span><span style="display: flex; gap: 6px"><span style="width: 12px; height: 12px; border-radius: 50%; background: #E5484D"></span></span></div><div style="display: flex; align-items: center; gap: 12px"><span style="flex: 0 0 150px; color: #737373">Other</span><span style="display: flex; gap: 6px"><span style="width: 12px; height: 12px; border-radius: 50%; box-sizing: border-box; border: 1.5px solid #ABABAB"></span><span style="width: 12px; height: 12px; border-radius: 50%; box-sizing: border-box; border: 1.5px solid #ABABAB"></span></span></div><div style="display: flex; align-items: center; gap: 12px"><span style="flex: 0 0 150px; color: #737373">Making the bed</span><span style="color: #737373">No stickers</span></div></div><figcaption>Where the seven red priority stickers went.</figcaption></figure>
 <p style="margin: 0; padding-top: 16px">This suggests that the frequency of a reported difficulty may not necessarily reflect its importance to the people experiencing it.</p>
+<p style="margin: 0; padding-top: 16px">Identifying what people find difficult is valuable, but involving them in determining what matters most can provide additional direction for design.</p>
 <h3 class="h3">The physical environment can shape independence</h3>
 <p style="margin: 0; padding-top: 16px">Although participants identified difficulties across personal, domestic, and environmental activities, both groups developed concepts focused on improving their physical surroundings.</p>
 <p style="margin: 0; padding-top: 16px">Their ideas revealed opportunities to support mobility through changes to the environment rather than focusing exclusively on individual physical abilities.</p>
 <h3 class="h3">Different co-design activities reveal different insights</h3>
 <p style="margin: 0; padding-top: 16px">Individual mapping helped identify everyday challenges, prioritization revealed what participants considered important, and collaborative design allowed participants to express their preferences through proposed solutions.</p>
-<p style="margin: 0; padding-top: 16px">Together, these activities provided a more comprehensive understanding of participants’ mobility experiences.</p>
+<p style="margin: 0; padding-top: 16px">Together, these activities provided complementary perspectives on participants’ mobility experiences.</p>
 
 <div class="sh" id="outcomes" data-sec="outcomes"><h2><span class="num">07</span>Co-design Outcomes</h2></div>
 <p style="margin: 0; padding-top: 16px">Two concepts emerged from the collaborative design activities, addressing different aspects of mobility within the community.</p>
@@ -140,23 +197,34 @@ a:focus-visible{outline:2px solid rgba(0,122,255,.5);border-radius:2px}
 <p style="margin: 0; padding-top: 16px">The concept explored how the physical environment could better support walking, rest, and movement throughout the community.</p>
 <h3 class="h3">Platform Steps</h3>
 <p style="margin: 0; padding-top: 4px; color: #737373">Making stairs easier to navigate.</p>
-<p style="margin: 0; padding-top: 16px">Participants discussed challenges associated with balance, fear of falling, and maintaining control while using stairs. Their proposed solutions included:</p>
+<p style="margin: 0; padding-top: 16px">Participants discussed challenges associated with balance, safety, and maintaining control while using stairs. Their proposed solutions included:</p>
 <ul style="margin: 12px 0 0; padding-left: 18px; display: flex; flex-direction: column; gap: 6px"><li>Wider steps.</li><li>A user-controlled escalator.</li><li>Resting areas.</li></ul>
 <p style="margin: 0; padding-top: 16px">The concept highlighted the importance of safety, comfort, and personal control when navigating changes in elevation.</p>
 <p style="margin: 0; padding-top: 24px; color: #737373">Both concepts were generated by participants and represent their aspirations and design preferences rather than finalized or tested solutions.</p>
 
 <div class="sh" id="reflection" data-sec="reflection"><h2><span class="num">08</span>Reflection</h2></div>
 <p style="margin: 0; padding-top: 16px">This project provided an opportunity to explore how co-design methods can support older adults in expressing their experiences and contributing to the design process.</p>
+<h3 class="h3">Designing for participation</h3>
+<p style="margin: 0; padding-top: 16px">The experience reinforced the importance of designing activities and materials that provide enough structure to support participation while leaving room for creativity and personal expression.</p>
 <p style="margin: 0; padding-top: 16px">The red priority stickers proved useful in helping participants communicate what mattered to them, while organizing mobility activities by time of day was less useful than anticipated.</p>
-<p style="margin: 0; padding-top: 16px">The experience also highlighted the importance of flexibility in workshop facilitation. Preparing structured activities is important, but so is recognizing when participants’ conversations and interests require adapting the process.</p>
+<p style="margin: 0; padding-top: 16px">These observations highlighted the importance of evaluating generative tools based on how participants actually engage with them.</p>
+<h3 class="h3">Flexibility in facilitation</h3>
+<p style="margin: 0; padding-top: 16px">Preparing structured activities is important, but so is recognizing when participants’ conversations and interests require adapting the process.</p>
+<p style="margin: 0; padding-top: 16px">Facilitating the workshop highlighted the importance of listening, responding to emerging conversations, and allowing participants’ experiences to influence the direction of the session.</p>
+<h3 class="h3">Learning through co-design</h3>
 <p style="margin: 0; padding-top: 16px">Through this project, I gained a deeper understanding of how generative tools, facilitation, and collaborative activities can work together to support meaningful participation in design.</p>
+<p style="margin: 0; padding-top: 16px">The experience reinforced the value of involving people not only in identifying challenges but also in determining priorities and envisioning potential solutions.</p>
 
 <div class="sh" id="future" data-sec="future"><h2>Future Opportunities</h2></div>
 <p style="margin: 0; padding-top: 16px">The insights and concepts generated through the workshop provide opportunities for further exploration of accessible environments, assistive technologies, and mobility services within independent living communities.</p>
-<p style="margin: 0; padding-top: 16px">Future work could involve refining the toolkit, engaging more residents, and developing participant-generated concepts further.</p>
+<p style="margin: 0; padding-top: 16px">Future work could involve refining the generative toolkit, engaging a broader group of residents, and exploring how participant-generated concepts could inform the development of accessible products, services, and environments.</p>
 
-<figure class="fig"><img src="/images/codesign-group-blurred.jpg" alt="Thywill with the workshop participants at Friendship Village; participants' faces are blurred"><figcaption>Workshop participants at Friendship Village. Faces blurred for privacy.</figcaption></figure>
+<div class="sh" id="thanks" data-sec="thanks"><h2>Acknowledgments</h2></div>
+<figure class="fig" style="margin-top: 16px"><img src="/images/codesign-group-blurred.jpg" alt="Thywill with the workshop participants at Friendship Village; participants' faces are blurred"><figcaption>Workshop participants at Friendship Village. Faces blurred for privacy.</figcaption></figure>
 <div style="margin-top: 16px; display: flex; align-items: center; gap: 20px"><img src="/images/codesign-thank-you.jpg" alt="A thank-you card with a handwritten note" style="flex: 0 0 120px; width: 120px; height: auto; border-radius: 8px; background: #F4F4F3"><p style="margin: 0; color: #737373">Special thanks to the residents of Friendship Village who shared their experiences and ideas, and the staff who supported the workshop.</p></div>
+
+<div class="sh" id="reference" data-sec="reference"><h2>Reference</h2></div>
+<p style="margin: 0; padding-top: 16px; padding-left: 24px; text-indent: -24px; color: #4A4A4A">Sanders, E. B.-N., &amp; Stappers, P. J. (2012). <em>Convivial Toolbox: Generative Research for the Front End of Design</em>. BIS Publishers.</p>
 
 <footer style="margin-top: 64px; padding: 16px 0 80px; border-top: 1px solid #F2F2F2; display: flex; justify-content: space-between; gap: 16px">
 <a class="ln" href="/" style="color: #737373">← Index</a>
