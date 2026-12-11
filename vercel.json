@@ -17,6 +17,11 @@
       "source": "/create-ensemble",
       "destination": "https://www.behance.net/gallery/141937157/Create-Ensemble",
       "permanent": false
+    },
+    {
+      "source": "/hayste",
+      "destination": "https://www.behance.net/gallery/33712072/Hayste",
+      "permanent": false
     }
   ]
 }
